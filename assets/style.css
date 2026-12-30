@@ -978,3 +978,8 @@ footer.site .foot4{display:grid!important;grid-template-columns:repeat(4,1fr);ga
 .foot4 a:hover{color:#fff!important;text-decoration:underline;text-underline-offset:3px}
 footer.site .copy{max-width:1200px;margin:28px auto 0!important;padding:16px 24px 20px!important;border-top:1px solid rgba(255,255,255,.12);font-size:.8rem!important;color:#93AC9E!important;line-height:1.5!important}
 @media(max-width:760px){footer.site{padding-top:32px!important}footer.site .foot4{grid-template-columns:1fr 1fr;gap:24px 20px!important;padding:0 20px}footer.site .copy{padding:14px 20px 84px!important}}
+
+/* white base, cream accents */
+body{background:#FFFFFF!important}
+section.alt,.alt,.lp-sec.alt,.story,.home-intro{background:#FAF6EE!important}
+.card,.explore-card,.quote-card{background:#FFFFFF}
