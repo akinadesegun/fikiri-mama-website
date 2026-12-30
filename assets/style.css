@@ -941,3 +941,19 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   .ex-more{margin-top:4px;font-size:.95rem}
   .lp-card h1,.lp-card h1.lp-pill-title{font-size:2.25rem}
 }
+
+/* scrolling stock ticker */
+.price-ticker{overflow:hidden;padding:0}
+.ticker-track{display:flex;width:max-content;animation:ticker-scroll 45s linear infinite}
+.price-ticker:hover .ticker-track{animation-play-state:paused}
+.ticker-set{display:flex;align-items:center;white-space:nowrap}
+.ticker-label{background:var(--gold,#C9973B);color:#0A2E22;font-weight:800;padding:10px 16px;letter-spacing:.04em;text-transform:uppercase;font-size:.78rem}
+.ticker-item{padding:10px 18px;border-inline-end:1px solid rgba(255,255,255,.14);color:#DCEBE2;text-decoration:none}
+.ticker-item b{color:#fff;margin-inline-start:8px}
+.ticker-item .up{color:#4ADE80;font-weight:700;margin-inline-start:8px}
+.ticker-item .down{color:#F87171;font-weight:700;margin-inline-start:8px}
+.ticker-item .flat{color:#E9C87E;margin-inline-start:8px}
+@keyframes ticker-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+[dir=rtl] .ticker-track{animation-name:ticker-scroll-rtl}
+@keyframes ticker-scroll-rtl{from{transform:translateX(0)}to{transform:translateX(50%)}}
+@media (prefers-reduced-motion:reduce){.ticker-track{animation:none}}
