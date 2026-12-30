@@ -957,3 +957,15 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 [dir=rtl] .ticker-track{animation-name:ticker-scroll-rtl}
 @keyframes ticker-scroll-rtl{from{transform:translateX(0)}to{transform:translateX(50%)}}
 @media (prefers-reduced-motion:reduce){.ticker-track{animation:none}}
+
+/* ticker repair v2 */
+html,body{overflow-x:hidden}
+.price-ticker{background:#0A2E22!important;overflow:hidden!important;padding:0!important;height:42px}
+.ticker-track{display:flex!important;flex-wrap:nowrap!important;width:max-content!important;animation:ticker-scroll 65s linear infinite}
+.ticker-set{display:flex!important;flex-wrap:nowrap!important;align-items:stretch!important;white-space:nowrap!important}
+.ticker-label{display:flex;align-items:center;background:#C9973B!important;color:#0A2E22!important;font-weight:800;padding:0 18px!important;letter-spacing:.05em;text-transform:uppercase;font-size:.75rem;white-space:nowrap}
+.ticker-item{display:inline-flex!important;align-items:center;gap:10px;padding:0 22px!important;height:42px;border-inline-end:1px solid rgba(255,255,255,.16);color:#DCEBE2!important;text-decoration:none!important;border-bottom:none!important;font-size:.9rem;white-space:nowrap}
+.ticker-item b{color:#fff!important;margin:0!important;font-variant-numeric:tabular-nums}
+.ticker-item .up{color:#4ADE80!important;font-weight:700;margin:0!important}
+.ticker-item .down{color:#F87171!important;font-weight:700;margin:0!important}
+.ticker-item .flat{color:#E9C87E!important;margin:0!important}
