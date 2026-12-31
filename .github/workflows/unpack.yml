@@ -1,0 +1,42 @@
+name: Unpack homepage restructure
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  unpack:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Unpack archive if present, remove archive and this workflow, commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git reset --hard origin/main
+            if [ -f Fikiri-Mama-Website-Cloudflare.zip ]; then
+              unzip -o Fikiri-Mama-Website-Cloudflare.zip
+              rm -f Fikiri-Mama-Website-Cloudflare.zip
+            fi
+            rm -f .github/workflows/unpack.yml
+            git add -A
+            if git diff --cached --quiet; then
+              echo "Nothing to publish; archive already unpacked."
+              exit 0
+            fi
+            git commit -m "Publish homepage structure remove registered badge 31 Dec"
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "Push raced with another workflow; retrying from latest main."
+            sleep 10
+          done
+          exit 1
