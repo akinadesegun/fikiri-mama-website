@@ -1,4 +1,4 @@
-name: Unpack website v20261231purchasing
+name: Unpack website v20261231payment
 on: [push]
 permissions: {contents: write}
 jobs:
@@ -13,12 +13,13 @@ jobs:
           ls -lh Fikiri-Mama-Website-Cloudflare.zip
           unzip -o Fikiri-Mama-Website-Cloudflare.zip
           rm Fikiri-Mama-Website-Cloudflare.zip
-          grep -R -I -n "20261231purchasing" --include="*.html" . | head -20
+          grep -R -I -n "20261231payment" --include="*.html" . | head -20
+          grep -R -I -n "Payment terms" --include="*.html" . | head -40
           grep -R -I -E -n "Purchasing (&|&amp;) Supply" --include="*.html" . | head -40
-          if grep -R -I -n "Procurement management services" --include="*.html" .; then echo "Old wording still present"; exit 1; fi
+          grep -R -I -n "What we need from you" --include="*.html" . | head -20
           ls -lh index.html
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Unpack website v20261231purchasing"
+          git commit -m "Unpack website v20261231payment"
           git push
