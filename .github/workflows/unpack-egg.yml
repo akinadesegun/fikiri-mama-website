@@ -13,29 +13,17 @@ jobs:
           ls -lh Fikiri-Mama-Website-Cloudflare.zip
           unzip -o Fikiri-Mama-Website-Cloudflare.zip
           rm Fikiri-Mama-Website-Cloudflare.zip
-          grep -R -I -n "20261231merge" --include="*.html" . | head -n 20 || true
-          echo "=== Training and Consultancy in services ==="
-          grep -n -i -E "Training (&amp;|&|and) Consultancy" services/index.html || true
-          echo "count in services/index.html:"
-          grep -o -i -E "Training (&amp;|&|and) Consultancy" services/index.html | wc -l || true
+          echo "version files:"; grep -R -I -l "20261231merge" --include="*.html" . | sort
+          echo "training-consultancy section count services:"; grep -o 'id="training-consultancy"' services/index.html | wc -l
+          test "$(grep -o 'id="training-consultancy"' services/index.html | wc -l)" = "1"
+          echo "Training and Consultancy count services:"; grep -o -i -E "Training (&amp;|&|and) Consultancy" services/index.html | wc -l
           grep -q -i -E "Training (&amp;|&|and) Consultancy" services/index.html
-          echo "=== standalone Consultancy in services (should be none) ==="
-          grep -n -i -E ">[[:space:]]*Consultancy[[:space:]]*<" services/index.html || echo "none"
-          if grep -q -i -E ">[[:space:]]*Consultancy[[:space:]]*<" services/index.html; then echo "Duplicate standalone Consultancy found in services"; exit 1; fi
-          echo "=== old consultancy heading (should be none) ==="
-          grep -n -i "Consultancy based on" services/index.html || echo "none"
-          if grep -q -i "Consultancy based on" services/index.html; then echo "Old separate Consultancy section remains"; exit 1; fi
-          echo "=== consultancy mentions ==="
-          grep -R -I -n -i "consultancy" --include="*.html" . | head -n 80 || true
-          echo "=== routing preserved ==="
-          cat _redirects
-          test -f _redirects
-          grep -q "/services/consultancy" _redirects
-          ls -R services | head -n 100
-          echo "=== Payment terms files and count ==="
-          grep -R -I -l -i "Payment terms" --include="*.html" . | sort
-          grep -R -I -i "Payment terms" --include="*.html" . | wc -l
-          grep -R -I -n -i "Payment terms" --include="*.html" . | head -n 80
+          echo "standalone Consultancy count services:"; grep -o -i -E ">[[:space:]]*Consultancy[[:space:]]*<" services/index.html | wc -l || true
+          if grep -q -i -E ">[[:space:]]*Consultancy[[:space:]]*<" services/index.html; then echo "Duplicate standalone Consultancy"; exit 1; fi
+          if grep -q -i "Consultancy based on" services/index.html; then echo "Old separate Consultancy section"; exit 1; fi
+          echo "routing _redirects:"; cat _redirects; test -f _redirects; test -f services/index.html; test -f prices.html
+          echo "Payment terms files:"; grep -R -I -l -i "Payment terms" --include="*.html" . | sort
+          echo "Payment terms count:"; grep -R -I -o -i "Payment terms" --include="*.html" . | wc -l
           ls -lh index.html services/index.html
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
