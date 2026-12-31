@@ -1,0 +1,25 @@
+name: Unpack website v20261231egg
+on: [push]
+permissions: {contents: write}
+jobs:
+  unpack:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack and verify
+        run: |
+          ls -lh Fikiri-Mama-Website-Cloudflare.zip
+          unzip -o Fikiri-Mama-Website-Cloudflare.zip
+          rm Fikiri-Mama-Website-Cloudflare.zip
+          grep -R -I -n "20261231egg" --include="*.html" . | head -20
+          grep -R -I -n "5,500" --include="*.html" . | head -20
+          grep -R -I -n "9jaToday" --include="*.html" . | head -20
+          ls -lh index.html prices.html
+      - name: Commit unpacked website
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Unpack website v20261231egg (Abuja egg price)" || echo "Nothing to commit"
+          git push
