@@ -11,7 +11,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Unpack archive
         run: |
-          unzip -o Fikiri-Mama-Website-Cloudflare.zip -d .
+          if [ -f Fikiri-Mama-Website-Cloudflare.zip ]; then unzip -o Fikiri-Mama-Website-Cloudflare.zip -d .; fi
           rm -f Fikiri-Mama-Website-Cloudflare.zip .github/workflows/unpack.yml
       - name: Commit and push
         run: |
