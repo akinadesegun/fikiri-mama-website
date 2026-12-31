@@ -1,4 +1,4 @@
-name: Unpack website v20261231structure
+name: Unpack website v20261231nonumber
 on: [push]
 permissions: {contents: write}
 jobs:
@@ -9,31 +9,29 @@ jobs:
       - uses: actions/checkout@v4
       - name: Unpack and verify
         run: |
-          if [ ! -f Fikiri-Mama-Website-Cloudflare.zip ]; then echo "No zip; nothing to unpack."; exit 0; fi
+          if [ ! -f Fikiri-Mama-Website-Cloudflare.zip ]; then echo "No zip, exiting"; exit 0; fi
           unzip -o Fikiri-Mama-Website-Cloudflare.zip
           rm Fikiri-Mama-Website-Cloudflare.zip
-          echo "Version occurrences:"; grep -R -o -i "20261231structure" --include="*.html" . | sort
-          grep -R -q -i "20261231structure" --include="*.html" .
-          echo "RC occurrences:"; grep -R -o "1900378" --include="*.html" . | sort
-          grep -q "1900378" index.html; grep -q "1900378" about.html; grep -q "1900378" contact.html
+          echo "Version occurrences:"; grep -R -o -i "20261231nonumber" --include="*.html" . | wc -l
+          grep -R -q -i "20261231nonumber" --include="*.html" .
+          echo "RC occurrences:"; grep -R -o "1900378" --include="*.html" . | wc -l
+          grep -q "1900378" index.html; grep -q "1900378" about/index.html; grep -q "1900378" contact/index.html; grep -q "1900378" services/index.html
           echo "What we do:"; grep -o -i "What we do" services/index.html | wc -l; grep -q -i "What we do" services/index.html
           echo "Core Services:"; grep -o -i "Core Services" services/index.html | wc -l; grep -q -i "Core Services" services/index.html
-          echo "Core card keywords:"; grep -o -i -E "Purchasing|Aggregation|Logistics|Supply Chain" services/index.html | sort | uniq -c
-          grep -q -i "Purchasing" services/index.html; grep -q -i "Aggregation" services/index.html; grep -q -i "Logistics" services/index.html
-          echo "Training-consultancy services:"; grep -o 'id="training-consultancy"' services/index.html | wc -l; test "$(grep -o 'id="training-consultancy"' services/index.html | wc -l)" = "1"
-          echo "Training and Consultancy matches:"; grep -o -i -E "Training (&amp;|&|and) Consultancy" services/index.html
-          echo "Consultancy Services:"; grep -o -i "Consultancy Services" services/index.html | wc -l
-          echo "Training Programmes:"; grep -o -i -E "Training (Programmes|Programs)" services/index.html | wc -l
-          grep -q -i "Consultancy Services" services/index.html; grep -q -i -E "Training (Programmes|Programs)" services/index.html
-          if grep -q -i -E ">[[:space:]]*Consultancy[[:space:]]*<" services/index.html; then echo "Duplicate standalone Consultancy heading"; exit 1; fi
-          if grep -q -i "Consultancy based on" services/index.html; then echo "Old separate Consultancy text"; exit 1; fi
-          test -f _redirects; test -f services/index.html; test -f prices.html
-          echo "Payment terms occurrences:"; grep -R -o -i "Payment terms" --include="*.html" . | sort
-          test "$(grep -R -o -i "Payment terms" --include="*.html" . | wc -l)" -ge "1"
-          ls -la; ls services about.html contact.html index.html prices.html
-      - name: Commit unpacked website
-        run: |
+          echo "Core card keywords:"; grep -o -i -E "Sourcing|Purchasing|Delivery" services/index.html | sort | uniq -c
+          grep -q -i "Purchasing" services/index.html; grep -q -i "Delivery" services/index.html; grep -q -i "Sourcing" services/index.html
+          echo "Training-consultancy services:"; grep -o -i "Training & Consultancy" services/index.html | wc -l; grep -q -i "Training & Consultancy" services/index.html
+          echo "Training and Consultancy matches:"; grep -o -i "Training and Consultancy" services/index.html | wc -l || true
+          echo "Consultancy Services:"; grep -o -i "Consultancy Services" services/index.html | wc -l || true
+          echo "Training Programmes:"; grep -o -i "Training Programmes" services/index.html | wc -l || true
+          grep -q -i "Consultancy Services" services/index.html; grep -q -i "Training Programmes" services/index.html
+          if grep -q -i -E ">[[:space:]]*Consultancy[[:space:]]*<" services/index.html; then echo "Standalone Consultancy heading found"; exit 1; fi
+          if grep -q -i "Consultancy based on" services/index.html; then echo "Consultancy based on found"; exit 1; fi
+          if grep -q -E ">[[:space:]]*0[12][[:space:]]*<" services/index.html; then echo "01/02 numbering found"; exit 1; fi
+          if grep -q -i -E "0[12][[:space:][:punct:]]+(Core Services|Training & Consultancy)" services/index.html; then echo "Numbered Services heading found"; exit 1; fi
+          echo "No 01/02 Services numbering found"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          if git diff --cached --quiet; then echo "No changes."; else git commit -m "Unpack website v20261231structure"; git push; fi
+          git commit -m "Publish website v20261231nonumber" || exit 0
+          git push
