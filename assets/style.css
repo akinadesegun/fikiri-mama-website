@@ -1131,3 +1131,12 @@ img{height:auto}
 .field-photo img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:center 38%;border-radius:14px;display:block}
 @media(max-width:640px){.field-photo img{aspect-ratio:4/3;max-height:420px}}
 
+
+/* HD images 2026-12-31: neat proportions, never stretched */
+.lp-hero>img,.hero img{object-fit:cover;object-position:center 42%}
+.photo img,.prod .card img,.stock-card .stock-img,.ex-img img,.sb-img img,.upd img{object-fit:cover}
+.animals .photo{overflow:hidden}
+.animals .photo img{width:100%;height:100%}
+.person .photo{overflow:hidden}
+.person .photo img{width:100%;height:100%}
+.nmap-wrap img{height:auto;object-fit:contain}
