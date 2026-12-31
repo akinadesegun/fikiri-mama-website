@@ -78,7 +78,7 @@ ul.checks li::before{content:"";position:absolute;left:0;top:1rem;width:14px;hei
 .focus div{background:#fff;border-radius:12px;padding:14px 18px;font-weight:600;color:var(--navy);border:1px solid var(--line);position:relative;padding-left:38px}
 .focus div::before{content:"";position:absolute;left:18px;top:21px;width:8px;height:8px;border-radius:50%;background:var(--gold)}
 /* products */
-.prod{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.prod{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .prod .card{padding:0;overflow:hidden}
 .prod .card img{width:100%;height:260px;object-fit:cover}
 .prod .card div{padding:24px 26px}
@@ -218,7 +218,7 @@ header.top .nav-h{display:none}
   header.top.open nav a{display:block;margin:0;padding:11px 0;font-size:1.02rem;border-bottom:1px solid #EEF2F7}
 }
 @media(max-width:920px){ header.top.open nav{text-align:left} header.top.open .nav-h,header.top.open nav a{text-align:left} }
-@media(max-width:920px){ .animals .photo:last-child:nth-child(odd){grid-column:1/3} }
+
 .crumbs{font-size:.88rem;color:var(--muted);margin:24px 0 0}
 .crumbs a{color:var(--navy)}
 header.top nav a{white-space:nowrap}
@@ -1068,3 +1068,20 @@ a.wa{min-height:52px;display:inline-flex;align-items:center;gap:8px;border-radiu
 @media(prefers-reduced-motion:reduce){*{transition:none!important}.btn:hover,.explore-card:hover{transform:none}}
 .lp-newsstrip a,.home-cta a:not(.btn),.consent a{display:inline-flex;align-items:center;min-height:44px;padding-block:8px}
 @media(max-width:1180px){header.top nav{display:none}header.top.open nav{display:block}}
+
+@media(max-width:1100px){.prod{grid-template-columns:1fr 1fr}}
+@media(max-width:920px){.prod{grid-template-columns:1fr}}
+
+/* Field agents photo */
+.field-photo{margin:28px 0 0}
+.field-photo img{width:100%;height:clamp(300px,52vw,520px);object-fit:cover;object-position:center 38%;border-radius:var(--r-m,14px);display:block}
+.field-photo figcaption{margin-top:10px;font-size:.875rem;color:var(--muted,#5C6E65);text-align:center;font-weight:600}
+.article .field-photo{margin:24px 0 8px}
+
+/* WhatsApp compact, never cover footer text 2026-12-31 */
+html{scroll-padding-bottom:96px}
+a.wa{position:fixed;inset-inline-end:14px;inset-inline-start:auto;right:auto;left:auto;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:60;min-height:44px;padding:9px 14px 9px 11px;gap:7px;font-size:.875rem;line-height:1;border-radius:999px}
+html[dir="rtl"] a.wa{inset-inline-end:14px;inset-inline-start:auto;right:auto;left:auto}
+a.wa svg{width:20px;height:20px;flex:0 0 20px}
+footer.site{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
+@media(max-width:560px){a.wa{min-height:42px;padding:8px 12px 8px 10px;font-size:.8125rem;inset-inline-end:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px))}footer.site{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}}

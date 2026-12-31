@@ -31,4 +31,21 @@
   }
   var y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();
+
+  document.querySelectorAll('form[data-mailto-form]').forEach(function(f){
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      var name=f.getAttribute('name')||'Website enquiry';
+      var lines=[];
+      f.querySelectorAll('input,select,textarea').forEach(function(el){
+        if(!el.name||el.type==='hidden'||el.type==='submit'||el.type==='file')return;
+        if((el.type==='checkbox'||el.type==='radio')&&!el.checked)return;
+        var label=el.name.replace(/[-_]/g,' ');
+        if(el.value)lines.push(label+': '+el.value);
+      });
+      var subject='Fikiri Mama website enquiry: '+name;
+      var body=lines.join('\n')||'Hello Fikiri Mama Limited, I have an enquiry.';
+      window.location.href='mailto:info@fikirimama.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+    });
+  });
 })();
