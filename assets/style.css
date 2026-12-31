@@ -1093,6 +1093,10 @@ section.consult .post-card{background:#fff}
 
 section.training{background:#FAF6EE}
 section.training .post-card{background:#fff}
+section.training-consultancy{background:#F4F7EF}
+section.training-consultancy .post-card{background:#fff}
+.svc-subhead{margin:38px 0 18px;font-size:1.35rem;color:var(--ink)}
+
 
 /* Consultation & Training professional pattern */
 .svc-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:26px 0 6px}
