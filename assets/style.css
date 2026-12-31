@@ -1148,3 +1148,5 @@ img{height:auto}
 .svc-tabs a:hover{border-color:#BFD2C6;box-shadow:0 8px 20px rgba(10,46,34,.10)}
 .svc-part{margin:34px 0 10px}
 section.training-consultancy{border-top:3px solid var(--g700,#14532d)}
+/* Footer copyright centered */
+footer.site .copy,html[dir="rtl"] footer.site .copy{text-align:center!important;margin-left:auto!important;margin-right:auto!important}
