@@ -1158,3 +1158,7 @@ footer.site .copy,html[dir="rtl"] footer.site .copy{text-align:center!important;
 .price-share .share-row{margin:0;margin-inline-start:auto}
 .price-share .share-row .btn{min-height:40px;padding:8px 14px;font-size:.9rem}
 @media(max-width:640px){.price-share{padding:16px}.price-share .share-row{margin-inline-start:0}}
+/* logo must never be overlapped by Home tab */
+header.top .brand{flex:0 0 auto;position:relative;z-index:2}
+header.top nav{flex:1 1 auto;min-width:0}
+@media(max-width:1400px){header.top .brand img{height:46px;width:auto}header.top nav a{font-size:.82rem;padding:8px 5px}}
