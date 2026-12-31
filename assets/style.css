@@ -1174,3 +1174,12 @@ header.top nav{flex:1 1 auto;min-width:0}
 .ex-desc{flex:1}
 @media(max-width:1100px){.explore-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:760px){.home-intro .wrap{grid-template-columns:1fr;gap:24px}.home-intro-img{height:260px}.explore-grid{grid-template-columns:1fr}}
+/* compact Let's talk + footer, separate sections */
+.home-cta{background:var(--cream);padding:44px 0}
+.home-cta .wrap{background:var(--g800);border-radius:16px;padding:30px 40px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.home-cta h2{color:#fff;margin:0;font-size:2rem}
+.home-cta p{margin:0;display:flex;gap:12px;flex-wrap:wrap}
+footer.site{padding:36px 0 0!important}
+.foot4 a,.foot4 p{margin-bottom:6px!important}
+footer.site .copy{margin-top:22px!important;padding:14px 24px 18px!important}
+@media(max-width:760px){.home-cta{padding:32px 16px}.home-cta .wrap{flex-direction:column;text-align:center;padding:28px 20px}.home-cta p{justify-content:center}footer.site .copy{padding-bottom:84px!important}}
