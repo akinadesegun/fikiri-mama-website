@@ -1,4 +1,4 @@
-name: Unpack website v20261231payall
+name: Unpack website v20261231merge
 on: [push]
 permissions: {contents: write}
 jobs:
@@ -13,23 +13,29 @@ jobs:
           ls -lh Fikiri-Mama-Website-Cloudflare.zip
           unzip -o Fikiri-Mama-Website-Cloudflare.zip
           rm Fikiri-Mama-Website-Cloudflare.zip
-          grep -R -I -n "20261231payall" --include="*.html" . | head -n 20
-          echo "=== What we need files ==="
-          grep -R -I -l "What we need" --include="*.html" . | sort
-          echo "=== Payment terms files ==="
+          grep -R -I -n "20261231merge" --include="*.html" . | head -n 20 || true
+          echo "=== Training and Consultancy in index ==="
+          grep -n -i -E "Training (&amp;|&|and) Consultancy" index.html || true
+          echo "count in index:"
+          grep -o -i -E "Training (&amp;|&|and) Consultancy" index.html | wc -l || true
+          grep -q -i -E "Training (&amp;|&|and) Consultancy" index.html
+          echo "=== standalone Consultancy in index (should be none) ==="
+          grep -n -E ">[[:space:]]*Consultancy[[:space:]]*<" index.html || echo "none"
+          if grep -q -E ">[[:space:]]*Consultancy[[:space:]]*<" index.html; then echo "Duplicate standalone Consultancy found in index"; exit 1; fi
+          echo "=== consultancy mentions ==="
+          grep -R -I -n -i "consultancy" --include="*.html" . | head -n 80 || true
+          echo "=== routing preserved ==="
+          cat _redirects
+          test -f _redirects
+          grep -q "/services/consultancy" _redirects
+          ls -R services | head -n 100
+          echo "=== Payment terms files and count ==="
           grep -R -I -l -i "Payment terms" --include="*.html" . | sort
-          echo "=== counts What we need / Payment terms ==="
-          grep -R -I "What we need" --include="*.html" . | wc -l
           grep -R -I -i "Payment terms" --include="*.html" . | wc -l
           grep -R -I -n -i "Payment terms" --include="*.html" . | head -n 80
-          grep -R -I -n -i "consultancy" --include="*.html" . | head -n 40
-          grep -R -I -n "Send enquiry" --include="*.html" . | head -n 40
-          grep -R -I -n "mailto" --include="*.html" . | head -n 40
-          echo "=== Ayodele (should be none) ==="
-          grep -R -I -n "Ayodele" --include="*.html" . | head -n 20 || true
           ls -lh index.html
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Unpack website v20261231payall"
+          git commit -m "Unpack website v20261231merge"
           git push
