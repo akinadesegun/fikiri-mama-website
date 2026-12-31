@@ -1,4 +1,4 @@
-name: Unpack website v20261231consult
+name: Unpack website v20261231purchasing
 on: [push]
 permissions: {contents: write}
 jobs:
@@ -7,20 +7,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Unpack website zip
+      - name: Unpack website zip and commit
         run: |
+          if [ ! -f Fikiri-Mama-Website-Cloudflare.zip ]; then echo "No zip in this push; nothing to unpack."; exit 0; fi
           ls -lh Fikiri-Mama-Website-Cloudflare.zip
           unzip -o Fikiri-Mama-Website-Cloudflare.zip
           rm Fikiri-Mama-Website-Cloudflare.zip
-          grep -R -I -n "20261231consult" --include="*.html" . | head -20
-          grep -R -I -n "Akinade Julianah Ayodele" --include="*.html" . | head -20
-          grep -R -I -n "Julianah" --include="*.html" . | head -20
-          grep -R -I -n "Consultation" --include="*.html" services/index.html | head -40
+          grep -R -I -n "20261231purchasing" --include="*.html" . | head -20
+          grep -R -I -E -n "Purchasing (&|&amp;) Supply" --include="*.html" . | head -40
+          if grep -R -I -n "Procurement management services" --include="*.html" .; then echo "Old wording still present"; exit 1; fi
           ls -lh index.html
-      - name: Commit unpacked website
-        run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Unpack website v20261231consult"
+          git commit -m "Unpack website v20261231purchasing"
           git push
