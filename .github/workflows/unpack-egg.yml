@@ -1,4 +1,4 @@
-name: Unpack website v20261231rc
+name: Unpack website v20261231structure
 on: [push]
 permissions: {contents: write}
 jobs:
@@ -7,31 +7,30 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Unpack website zip and commit
+      - name: Unpack and verify
         run: |
           if [ ! -f Fikiri-Mama-Website-Cloudflare.zip ]; then echo "No zip; nothing to unpack."; exit 0; fi
-          ls -lh Fikiri-Mama-Website-Cloudflare.zip
           unzip -o Fikiri-Mama-Website-Cloudflare.zip
           rm Fikiri-Mama-Website-Cloudflare.zip
-          echo "version files:"; grep -R -I -l "20261231rc" --include="*.html" . | sort
-          echo "RC 1900378 files:"; grep -R -I -l "1900378" --include="*.html" . | sort
-          echo "RC counts index about contact:"; grep -c "1900378" index.html about.html contact.html
-          grep -q "1900378" index.html
-          grep -q "1900378" about.html
-          grep -q "1900378" contact.html
-          echo "training-consultancy section count services:"; grep -o 'id="training-consultancy"' services/index.html | wc -l
-          test "$(grep -o 'id="training-consultancy"' services/index.html | wc -l)" = "1"
-          echo "Training and Consultancy count services:"; grep -o -i -E "Training (&amp;|&|and) Consultancy" services/index.html | wc -l
-          grep -q -i -E "Training (&amp;|&|and) Consultancy" services/index.html
-          echo "standalone Consultancy count services:"; grep -o -i -E ">[[:space:]]*Consultancy[[:space:]]*<" services/index.html | wc -l || true
-          if grep -q -i -E ">[[:space:]]*Consultancy[[:space:]]*<" services/index.html; then echo "Duplicate standalone Consultancy remains"; exit 1; fi
-          if grep -q -i "Consultancy based on" services/index.html; then echo "Old separate Consultancy section remains"; exit 1; fi
-          echo "routing _redirects:"; cat _redirects; test -f _redirects; test -f services/index.html; test -f prices.html
-          echo "Payment terms files:"; grep -R -I -l -i "Payment terms" --include="*.html" . | sort
-          echo "Payment terms count:"; grep -R -I -o -i "Payment terms" --include="*.html" . | wc -l
-          ls -lh index.html services/index.html about.html contact.html
+          echo "Version occurrences:"; grep -R -o -i "20261231structure" --include="*.html" . | sort
+          grep -R -q -i "20261231structure" --include="*.html" .
+          echo "RC occurrences:"; grep -R -o "1900378" --include="*.html" . | sort
+          grep -q "1900378" index.html; grep -q "1900378" about.html; grep -q "1900378" contact.html
+          echo "What we do:"; grep -o -i "What we do" services/index.html | wc -l; grep -q -i "What we do" services/index.html
+          echo "Core Services:"; grep -o -i "Core Services" services/index.html | wc -l; grep -q -i "Core Services" services/index.html
+          grep -q -i "Purchasing" services/index.html; grep -q -i "Produce Aggregation" services/index.html; grep -q -i "Inventory Logistics" services/index.html
+          echo "Training-consultancy services:"; grep -o 'id="training-consultancy"' services/index.html | wc -l; test "$(grep -o 'id="training-consultancy"' services/index.html | wc -l)" = "1"
+          echo "Training and Consultancy matches:"; grep -o -i -E "Training (&amp;|&|and) Consultancy" services/index.html
+          grep -q -i "Consultancy Services" services/index.html; grep -q -i "Training Programmes" services/index.html
+          if grep -q -i -E ">[[:space:]]*Consultancy[[:space:]]*<" services/index.html; then echo "Duplicate standalone Consultancy heading"; exit 1; fi
+          if grep -q -i "Consultancy based on" services/index.html; then echo "Old separate Consultancy text"; exit 1; fi
+          test -f _redirects; test -f services/index.html; test -f prices.html
+          echo "Payment terms occurrences:"; grep -R -o -i "Payment terms" --include="*.html" . | sort
+          test "$(grep -R -o -i "Payment terms" --include="*.html" . | wc -l)" -ge "1"
+          ls -la; ls services about.html contact.html index.html prices.html
+      - name: Commit unpacked website
+        run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Unpack website v20261231rc"
-          git push
+          if git diff --cached --quiet; then echo "No changes."; else git commit -m "Unpack website v20261231structure"; git push; fi
