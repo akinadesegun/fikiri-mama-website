@@ -25,11 +25,11 @@ jobs:
           echo "What we do:"; grep -o -i "What we do" services/index.html | wc -l; grep -q -i "What we do" services/index.html
           echo "Core Services:"; grep -o -i "Core Services" services/index.html | wc -l; grep -q -i "Core Services" services/index.html
           grep -q -i "Purchasing" services/index.html; grep -q -i "Delivery" services/index.html; grep -q -i "Sourcing" services/index.html
-          echo "Training & Consultancy Services:"; grep -o -i "Training & Consultancy Services" services/index.html | wc -l; grep -q -i "Training & Consultancy Services" services/index.html
+          echo "Training & Consultancy Services:"; grep -o -i -E "Training (&|&amp;) Consultancy Services" services/index.html | wc -l; grep -q -i -E "Training (&|&amp;) Consultancy Services" services/index.html
           if grep -q -i -E ">[[:space:]]*Consultancy Services[[:space:]]*<" services/index.html; then echo "Consultancy Services subheading found"; exit 1; fi
           if grep -q -i "Training Programmes" services/index.html; then echo "Training Programmes subheading found"; exit 1; fi
           if grep -q -E ">[[:space:]]*0[12][[:space:]]*<" services/index.html; then echo "01/02 numbering found"; exit 1; fi
-          if grep -q -i -E "0[12][[:space:][:punct:]]+(Core Services|Training & Consultancy)" services/index.html; then echo "Numbered Services heading found"; exit 1; fi
+          if grep -q -i -E "0[12][[:space:][:punct:]]+(Core Services|Training)" services/index.html; then echo "Numbered Services heading found"; exit 1; fi
           echo "No 01/02 numbering or old subheadings found"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
