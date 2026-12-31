@@ -1,0 +1,19 @@
+name: Unpack website zip
+on: push
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack and clean up
+        run: |
+          unzip -o Fikiri-Mama-Website-Cloudflare.zip -x "README-*.txt"
+          rm Fikiri-Mama-Website-Cloudflare.zip
+          rm -rf .github
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Publish market price update — 31 Dec (checked date)" || echo "nothing to commit"
+          git push
