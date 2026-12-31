@@ -1,4 +1,4 @@
-name: Unpack website v20261231farmops
+name: Unpack website v20261231noname
 on: [push]
 permissions: {contents: write}
 jobs:
@@ -13,13 +13,14 @@ jobs:
           ls -lh Fikiri-Mama-Website-Cloudflare.zip
           unzip -o Fikiri-Mama-Website-Cloudflare.zip
           rm Fikiri-Mama-Website-Cloudflare.zip
-          grep -R -I -n "20261231farmops" --include="*.html" . | head -n 20
-          grep -R -I -n "Farm Operations Management" --include="*.html" . | head -n 20
-          grep -R -I -n "mailto" --include="*.html" . | head -n 20
+          grep -R -I -n "20261231noname" --include="*.html" . | head -n 20
+          grep -R -I -n -i "consultancy" --include="*.html" . | head -n 40
+          grep -R -I -n "Send enquiry" --include="*.html" . | head -n 40
+          grep -R -I -n "mailto" --include="*.html" . | head -n 40
           grep -R -I -n "Ayodele" --include="*.html" . | head -n 20
           ls -lh index.html
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Unpack website v20261231farmops"
+          git commit -m "Unpack website v20261231noname"
           git push
