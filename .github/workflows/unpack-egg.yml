@@ -1,4 +1,4 @@
-name: Unpack website v20261231poultry
+name: Unpack website v20261231consult
 on: [push]
 permissions: {contents: write}
 jobs:
@@ -7,20 +7,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Unpack and verify
+      - name: Unpack website zip
         run: |
           ls -lh Fikiri-Mama-Website-Cloudflare.zip
           unzip -o Fikiri-Mama-Website-Cloudflare.zip
           rm Fikiri-Mama-Website-Cloudflare.zip
-          grep -R -I -n "20261231poultry" --include="*.html" . | head -20
-          grep -R -I -n "Poultry" --include="*.html" . | head -20
-          grep -R -I -n "Animal Production" --include="*.html" . | head -20
-          grep -R -I -n "ayodeleabejirin@fikirimama.com" --include="*.html" . | head -20
+          grep -R -I -n "20261231consult" --include="*.html" . | head -20
+          grep -R -I -n "Akinade Julianah Ayodele" --include="*.html" . | head -20
+          grep -R -I -n "Julianah" --include="*.html" . | head -20
+          grep -R -I -n "Consultation" --include="*.html" services/index.html | head -40
           ls -lh index.html
       - name: Commit unpacked website
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Unpack website v20261231poultry"
+          git commit -m "Unpack website v20261231consult"
           git push
