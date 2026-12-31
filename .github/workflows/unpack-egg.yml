@@ -1,4 +1,4 @@
-name: Unpack website v20261231nonumber
+name: Unpack website v20261231tcs
 on: [push]
 permissions: {contents: write}
 jobs:
@@ -12,26 +12,24 @@ jobs:
           if [ ! -f Fikiri-Mama-Website-Cloudflare.zip ]; then echo "No zip, exiting"; exit 0; fi
           unzip -o Fikiri-Mama-Website-Cloudflare.zip
           rm Fikiri-Mama-Website-Cloudflare.zip
-          echo "Version occurrences:"; grep -R -o -i "20261231nonumber" --include="*.html" . | wc -l
-          grep -R -q -i "20261231nonumber" --include="*.html" .
+          echo "Version occurrences:"; grep -R -o -i "20261231tcs" --include="*.html" . | wc -l
+          grep -R -q -i "20261231tcs" --include="*.html" .
           echo "RC occurrences:"; grep -R -o "1900378" --include="*.html" . | wc -l
           grep -q "1900378" index.html; grep -q "1900378" about/index.html; grep -q "1900378" contact/index.html; grep -q "1900378" services/index.html
           echo "What we do:"; grep -o -i "What we do" services/index.html | wc -l; grep -q -i "What we do" services/index.html
           echo "Core Services:"; grep -o -i "Core Services" services/index.html | wc -l; grep -q -i "Core Services" services/index.html
           echo "Core card keywords:"; grep -o -i -E "Sourcing|Purchasing|Delivery" services/index.html | sort | uniq -c
           grep -q -i "Purchasing" services/index.html; grep -q -i "Delivery" services/index.html; grep -q -i "Sourcing" services/index.html
-          echo "Training-consultancy services:"; grep -o -i "Training & Consultancy" services/index.html | wc -l; grep -q -i "Training & Consultancy" services/index.html
-          echo "Training and Consultancy matches:"; grep -o -i "Training and Consultancy" services/index.html | wc -l || true
-          echo "Consultancy Services:"; grep -o -i "Consultancy Services" services/index.html | wc -l || true
-          echo "Training Programmes:"; grep -o -i "Training Programmes" services/index.html | wc -l || true
-          grep -q -i "Consultancy Services" services/index.html; grep -q -i "Training Programmes" services/index.html
+          echo "Training & Consultancy Services:"; grep -o -i "Training & Consultancy Services" services/index.html | wc -l; grep -q -i "Training & Consultancy Services" services/index.html
+          if grep -q -i -E ">[[:space:]]*Consultancy Services[[:space:]]*<" services/index.html; then echo "Consultancy Services subheading found"; exit 1; fi
+          if grep -q -i "Training Programmes" services/index.html; then echo "Training Programmes subheading found"; exit 1; fi
           if grep -q -i -E ">[[:space:]]*Consultancy[[:space:]]*<" services/index.html; then echo "Standalone Consultancy heading found"; exit 1; fi
           if grep -q -i "Consultancy based on" services/index.html; then echo "Consultancy based on found"; exit 1; fi
           if grep -q -E ">[[:space:]]*0[12][[:space:]]*<" services/index.html; then echo "01/02 numbering found"; exit 1; fi
           if grep -q -i -E "0[12][[:space:][:punct:]]+(Core Services|Training & Consultancy)" services/index.html; then echo "Numbered Services heading found"; exit 1; fi
-          echo "No 01/02 Services numbering found"
+          echo "No 01/02 numbering or old subheadings found"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Publish website v20261231nonumber" || exit 0
+          git commit -m "Publish website v20261231tcs" || exit 0
           git push
