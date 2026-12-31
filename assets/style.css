@@ -1121,3 +1121,13 @@ section.training .post-card{background:#fff}
 .feed-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
 @media(max-width:900px){.feed-cards{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.feed-cards{grid-template-columns:1fr 1fr;gap:10px}.feed-card{padding:16px;border-radius:14px}.feed-card strong{font-size:1.45rem}.feed-table th,.feed-table td{padding:10px;font-size:.92rem}}
+/* Image aspect fix 2026-12-31: never stretch photos */
+img{height:auto}
+.hero img,.lp-hero>img,.photo img,.prod .card img,.sb-img img,.stock-card .stock-img,.upd img,.ex-img img{height:100%}
+.prod .card img{height:260px}
+@media(max-width:920px){.prod .card img{height:240px}}
+.stock-card .stock-img{height:190px}
+.field-photo{margin:28px 0 0;max-width:100%}
+.field-photo img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:center 38%;border-radius:14px;display:block}
+@media(max-width:640px){.field-photo img{aspect-ratio:4/3;max-height:420px}}
+
