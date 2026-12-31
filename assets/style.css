@@ -1150,3 +1150,11 @@ img{height:auto}
 section.training-consultancy{border-top:3px solid var(--g700,#14532d)}
 /* Footer copyright centered */
 footer.site .copy,html[dir="rtl"] footer.site .copy{text-align:center!important;margin-left:auto!important;margin-right:auto!important}
+
+/* minimal share strip, no daily alert form */
+.price-share{margin-top:24px;padding:18px 20px;border-radius:14px;display:flex;align-items:center;gap:14px 22px;flex-wrap:wrap}
+.price-share h2{font-size:1.25rem;margin:0}
+.price-share p{margin:0}
+.price-share .share-row{margin:0;margin-inline-start:auto}
+.price-share .share-row .btn{min-height:40px;padding:8px 14px;font-size:.9rem}
+@media(max-width:640px){.price-share{padding:16px}.price-share .share-row{margin-inline-start:0}}
