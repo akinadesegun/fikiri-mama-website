@@ -1141,3 +1141,10 @@ img{height:auto}
 .rc-badge span{color:#B8860B;font-weight:900}
 .contact .rc-badge{color:#fff}
 .contact .rc-badge span{color:var(--gold-l)}
+
+/* Services structure 2026-12-31: core vs training & consultancy */
+.svc-tabs{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 6px}
+.svc-tabs a{display:inline-block;padding:.55rem 1.1rem;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font-weight:700;font-size:.95rem;text-decoration:none}
+.svc-tabs a:hover{border-color:#BFD2C6;box-shadow:0 8px 20px rgba(10,46,34,.10)}
+.svc-part{margin:34px 0 10px}
+section.training-consultancy{border-top:3px solid var(--g700,#14532d)}
