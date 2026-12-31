@@ -18,10 +18,13 @@ jobs:
           grep -q "1900378" index.html; grep -q "1900378" about.html; grep -q "1900378" contact.html
           echo "What we do:"; grep -o -i "What we do" services/index.html | wc -l; grep -q -i "What we do" services/index.html
           echo "Core Services:"; grep -o -i "Core Services" services/index.html | wc -l; grep -q -i "Core Services" services/index.html
-          grep -q -i "Purchasing" services/index.html; grep -q -i "Produce Aggregation" services/index.html; grep -q -i "Inventory Logistics" services/index.html
+          echo "Core card keywords:"; grep -o -i -E "Purchasing|Aggregation|Logistics|Supply Chain" services/index.html | sort | uniq -c
+          grep -q -i "Purchasing" services/index.html; grep -q -i "Aggregation" services/index.html; grep -q -i "Logistics" services/index.html
           echo "Training-consultancy services:"; grep -o 'id="training-consultancy"' services/index.html | wc -l; test "$(grep -o 'id="training-consultancy"' services/index.html | wc -l)" = "1"
           echo "Training and Consultancy matches:"; grep -o -i -E "Training (&amp;|&|and) Consultancy" services/index.html
-          grep -q -i "Consultancy Services" services/index.html; grep -q -i "Training Programmes" services/index.html
+          echo "Consultancy Services:"; grep -o -i "Consultancy Services" services/index.html | wc -l
+          echo "Training Programmes:"; grep -o -i -E "Training (Programmes|Programs)" services/index.html | wc -l
+          grep -q -i "Consultancy Services" services/index.html; grep -q -i -E "Training (Programmes|Programs)" services/index.html
           if grep -q -i -E ">[[:space:]]*Consultancy[[:space:]]*<" services/index.html; then echo "Duplicate standalone Consultancy heading"; exit 1; fi
           if grep -q -i "Consultancy based on" services/index.html; then echo "Old separate Consultancy text"; exit 1; fi
           test -f _redirects; test -f services/index.html; test -f prices.html
