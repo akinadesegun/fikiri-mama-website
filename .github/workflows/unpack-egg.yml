@@ -1,4 +1,4 @@
-name: Unpack website v20261231payment
+name: Unpack website v20261231consultancy
 on: [push]
 permissions: {contents: write}
 jobs:
@@ -9,17 +9,17 @@ jobs:
       - uses: actions/checkout@v4
       - name: Unpack website zip and commit
         run: |
-          if [ ! -f Fikiri-Mama-Website-Cloudflare.zip ]; then echo "No zip in this push; nothing to unpack."; exit 0; fi
+          if [ ! -f Fikiri-Mama-Website-Cloudflare.zip ]; then echo "No zip; nothing to unpack."; exit 0; fi
           ls -lh Fikiri-Mama-Website-Cloudflare.zip
           unzip -o Fikiri-Mama-Website-Cloudflare.zip
           rm Fikiri-Mama-Website-Cloudflare.zip
-          grep -R -I -n "20261231payment" --include="*.html" . | head -20
-          grep -R -I -n "Payment terms" --include="*.html" . | head -40
-          grep -R -I -E -n "Purchasing (&|&amp;) Supply" --include="*.html" . | head -40
-          grep -R -I -n "What we need from you" --include="*.html" . | head -20
+          grep -R -I -n "20261231consultancy" --include="*.html" . | head -n 20
+          grep -R -I -E -n "Training (&|&amp;) Consultancy" --include="*.html" . | head -n 20
+          grep -R -I -n "Consultancy" --include="*.html" . | head -n 20
+          grep -R -I -n "Payment terms" --include="*.html" . | head -n 20
           ls -lh index.html
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Unpack website v20261231payment"
+          git commit -m "Unpack website v20261231consultancy"
           git push
