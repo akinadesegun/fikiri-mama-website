@@ -14,14 +14,17 @@ jobs:
           unzip -o Fikiri-Mama-Website-Cloudflare.zip
           rm Fikiri-Mama-Website-Cloudflare.zip
           grep -R -I -n "20261231merge" --include="*.html" . | head -n 20 || true
-          echo "=== Training and Consultancy in index ==="
-          grep -n -i -E "Training (&amp;|&|and) Consultancy" index.html || true
-          echo "count in index:"
-          grep -o -i -E "Training (&amp;|&|and) Consultancy" index.html | wc -l || true
-          grep -q -i -E "Training (&amp;|&|and) Consultancy" index.html
-          echo "=== standalone Consultancy in index (should be none) ==="
-          grep -n -E ">[[:space:]]*Consultancy[[:space:]]*<" index.html || echo "none"
-          if grep -q -E ">[[:space:]]*Consultancy[[:space:]]*<" index.html; then echo "Duplicate standalone Consultancy found in index"; exit 1; fi
+          echo "=== Training and Consultancy in services ==="
+          grep -n -i -E "Training (&amp;|&|and) Consultancy" services/index.html || true
+          echo "count in services/index.html:"
+          grep -o -i -E "Training (&amp;|&|and) Consultancy" services/index.html | wc -l || true
+          grep -q -i -E "Training (&amp;|&|and) Consultancy" services/index.html
+          echo "=== standalone Consultancy in services (should be none) ==="
+          grep -n -i -E ">[[:space:]]*Consultancy[[:space:]]*<" services/index.html || echo "none"
+          if grep -q -i -E ">[[:space:]]*Consultancy[[:space:]]*<" services/index.html; then echo "Duplicate standalone Consultancy found in services"; exit 1; fi
+          echo "=== old consultancy heading (should be none) ==="
+          grep -n -i "Consultancy based on" services/index.html || echo "none"
+          if grep -q -i "Consultancy based on" services/index.html; then echo "Old separate Consultancy section remains"; exit 1; fi
           echo "=== consultancy mentions ==="
           grep -R -I -n -i "consultancy" --include="*.html" . | head -n 80 || true
           echo "=== routing preserved ==="
@@ -33,7 +36,7 @@ jobs:
           grep -R -I -l -i "Payment terms" --include="*.html" . | sort
           grep -R -I -i "Payment terms" --include="*.html" . | wc -l
           grep -R -I -n -i "Payment terms" --include="*.html" . | head -n 80
-          ls -lh index.html
+          ls -lh index.html services/index.html
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
