@@ -1,0 +1,29 @@
+name: Unpack
+on:
+  push:
+    paths:
+      - '.github/workflows/unpack.yml'
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack and commit
+        run: |
+          mkdir -p /tmp/unpack
+          unzip -o Fikiri-Mama-Website-Cloudflare.zip -d /tmp/unpack
+          if [ ! -f /tmp/unpack/index.html ] && [ "$(find /tmp/unpack -mindepth 1 -maxdepth 1 | wc -l)" -eq 1 ]; then
+            inner=$(find /tmp/unpack -mindepth 1 -maxdepth 1 -type d)
+            if [ -n "$inner" ]; then cp -a "$inner"/. .; else cp -a /tmp/unpack/. .; fi
+          else
+            cp -a /tmp/unpack/. .
+          fi
+          rm -f Fikiri-Mama-Website-Cloudflare.zip
+          rm -f .github/workflows/unpack.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Field agents image 31 Dec"
+          git push
