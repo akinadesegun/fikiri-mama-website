@@ -1135,3 +1135,9 @@ img{height:auto}
 .field-photo img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:center 38%;border-radius:14px;display:block}
 @media(max-width:640px){.field-photo img{aspect-ratio:4/3;max-height:420px}}
 
+
+/* Company registration trust badge 2026-12-31 */
+.rc-badge{display:inline-flex;align-items:center;gap:.5rem;max-width:100%;margin:1.1rem 0 0;padding:.55rem 1rem;border:1px solid rgba(232,176,75,.65);border-radius:999px;background:rgba(232,176,75,.10);color:inherit;font-size:.92rem;font-weight:700;line-height:1.45;letter-spacing:.01em}
+.rc-badge span{color:#B8860B;font-weight:900}
+.contact .rc-badge{color:#fff}
+.contact .rc-badge span{color:var(--gold-l)}
