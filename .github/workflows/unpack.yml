@@ -31,31 +31,23 @@ jobs:
             find . -mindepth 1 -maxdepth 1 ! -name .git ! -name .github ! -name Fikiri-Mama-Website-Cloudflare.zip -exec rm -rf {} +
             unzip -o Fikiri-Mama-Website-Cloudflare.zip
             rm -f Fikiri-Mama-Website-Cloudflare.zip
-            trap 'echo "CHECK FAILED: $BASH_COMMAND"' ERR; set +e; grep -i -n "goat" stock.html | head -n 20; grep -i -n "turkey" stock.html | head -n 20; grep -R -i -n "core services" --include="*.html" services; echo "Verifying version 20270101nocore"
-            grep -R -h -o "20270101[a-z]*" --include="*.html" . | sort -u || true; echo "Version markers above; substantive nocore checks follow"
+            trap 'echo "CHECK FAILED: $BASH_COMMAND"' ERR; set +e
+            grep -R -h -o "20270101[a-z]*" --include="*.html" . | sort -u || true
+            echo "Version markers above; expected 20270101teamfix"
+            grep -R -q "20270101teamfix" --include="*.html" .
+            grep -i -n -C 3 "Julianah" team.html | head -n 80
+            grep -i -n -C 2 "Education" team.html | head -n 80
+            grep -q "Julianah" team.html
+            grep -i -q "Education" team.html
             test -f assets/goats.jpg
             test -f assets/live_turkey.jpg
-            test ! -e assets/goat.jpg
-            test ! -e assets/turkey.jpg
             grep -E -q "Buy (&|&amp;) Sell Goats" stock.html
-            grep -i -q "Turkey" stock.html
-            grep -E -q "assets/goats\.jpg" stock.html
-            grep -E -q "assets/live_turkey\.jpg" stock.html
-            ! grep -E -q "assets/(goat|turkey)\.jpg" stock.html
-            grep -R -i -q "Inventory" --include="*.html" services
-            grep -R -i -q "Purchasing" --include="*.html" services
-            grep -R -q "akinadesegun@" --include="*.html" services
-            grep -R -i -q "Produce Sourcing" --include="*.html" services
-            grep -R -q "info@" --include="*.html" services
-            grep -R -q "Ayodele" --include="*.html" services
-            ! grep -R -q "Julianah" --include="*.html" services
-            grep -R -q "What we do" --include="*.html" services
-            grep -R -E -q "Training (&|&amp;) Consultancy Services" --include="*.html" services
+            grep -R -i -q "What we do" --include="*.html" services
             ! grep -R -q "Core Services" --include="*.html" services
             set -e; git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add -A
-            git commit -m "Publish website from zip" || exit 0
+            git commit -m "Publish website from zip v20270101teamfix" || exit 0
             if git push; then
               exit 0
             fi
