@@ -31,8 +31,8 @@ jobs:
             find . -mindepth 1 -maxdepth 1 ! -name .git ! -name .github ! -name Fikiri-Mama-Website-Cloudflare.zip -exec rm -rf {} +
             unzip -o Fikiri-Mama-Website-Cloudflare.zip
             rm -f Fikiri-Mama-Website-Cloudflare.zip
-            echo "Verifying version 20270101goatturkey"
-            grep -R -q "20270101goatturkey" --include="*.html" .
+            echo "Verifying version 20270101routing"
+            grep -R -q "20270101routing" --include="*.html" .
             test -f assets/goats.jpg
             test -f assets/live_turkey.jpg
             test ! -e assets/goat.jpg
@@ -42,6 +42,13 @@ jobs:
             grep -E -q "assets/goats\.jpg" stock.html
             grep -E -q "assets/live_turkey\.jpg" stock.html
             ! grep -E -q "assets/(goat|turkey)\.jpg" stock.html
+            grep -R -i -q "Inventory" --include="*.html" services
+            grep -R -i -q "Purchasing" --include="*.html" services
+            grep -R -q "akinadesegun@" --include="*.html" services
+            grep -R -i -q "Produce Sourcing" --include="*.html" services
+            grep -R -q "info@" --include="*.html" services
+            grep -R -q "Ayodele" --include="*.html" services
+            ! grep -R -q "Julianah" --include="*.html" services
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add -A
