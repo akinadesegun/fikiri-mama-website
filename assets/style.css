@@ -1192,3 +1192,5 @@ footer.site .copy{margin-top:22px!important;padding:14px 24px 18px!important}
 .person>div:last-child{display:flex;flex-direction:column;flex:1}
 .person .edu{margin-top:12px}
 @media(max-width:920px){.team{grid-template-columns:1fr}.person .photo{aspect-ratio:4/5;max-height:440px}}
+
+.person .edu ul{margin:6px 0 10px;padding-left:18px}.person .edu li{margin:4px 0;line-height:1.45}
