@@ -1194,3 +1194,18 @@ footer.site .copy{margin-top:22px!important;padding:14px 24px 18px!important}
 @media(max-width:920px){.team{grid-template-columns:1fr}.person .photo{aspect-ratio:4/5;max-height:440px}}
 
 .person .edu ul{margin:6px 0 10px;padding-left:18px}.person .edu li{margin:4px 0;line-height:1.45}
+
+/* hero v20270101hero: original Julianah photo, desktop split, phone panel */
+.lp-hero{display:flex;flex-direction:row-reverse;align-items:stretch;background:#0A2E22;min-height:640px}
+.lp-hero::after{display:none}
+.lp-hero>img{position:static;flex:0 0 44%;width:44%;height:auto;min-height:640px;object-fit:cover;object-position:50% 18%}
+.lp-hero-in{flex:1;display:flex;align-items:center;min-height:640px;padding:72px 48px;background:#0A2E22}
+.lp-card{max-width:620px}
+.lp-card .eyebrow,.lp-kicker{color:#E9C87E}
+.lp-card h1{color:#fff}
+.lp-card .lp-lead{color:#E3EEE7}
+@media(max-width:920px){
+ .lp-hero{flex-direction:column;min-height:0}
+ .lp-hero>img{flex:none;width:100%;height:440px;min-height:0;object-position:50% 12%}
+ .lp-hero-in{min-height:0;padding:36px 24px 44px}
+}
