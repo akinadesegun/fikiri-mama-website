@@ -1299,3 +1299,5 @@ img[src*='hero_julianah']{opacity:.92 !important;filter:none !important}
 .consult-card,.training-card{background:#fff !important;color:inherit !important}.consult-card a,.training-card a,.enquiry-btn{background:#1e5c47 !important;color:#fff !important}
 
 .training-consultancy .post-card .meta{display:inline-block;background:#1e5c47;color:#fff;padding:10px 14px;border-radius:10px}
+
+img[src*='hero_julianah']{object-fit:contain !important;height:auto !important}
