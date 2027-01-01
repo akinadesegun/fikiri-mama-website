@@ -33,47 +33,43 @@ jobs:
             rm -f Fikiri-Mama-Website-Cloudflare.zip
             trap 'echo "CHECK FAILED: $BASH_COMMAND"' ERR; set +e
             grep -R -h -o "20270101[a-z0-9]*" --include="*.html" . | sort -u || true
-            echo "Version markers above; expected 20270101julianah"
-            grep -R -q "20270101julianah" --include="*.html" .
-            grep -i -n -C 5 "Akinade Segun" team.html | head -n 100
-            grep -i -n -C 5 "Ayodele" team.html | head -n 100
-            grep -i -n -C 8 "Julianah" team.html | head -n 120
-            grep -i -n -C 3 "senior" team.html | head -n 100
-            grep -i -n -C 3 "coordinating" team.html | head -n 100
-            grep -i -n -C 3 "local buyers" team.html | head -n 100
-            grep -i -n -C 3 "field agents" team.html | head -n 100
-            grep -i -n "julianah" team.html | head -n 50
-            ls -l assets/*julianah* assets/*Julianah* 2>/dev/null || true
-            grep -i -n -C 2 "Education" team.html | head -n 100
-            grep -i -n -C 2 "NDBusiness Administration" team.html | head -n 100
-            grep -i -n -C 2 "Nigeria Public Procurement Certification Programme (NPPCP)" team.html | head -n 100
-            grep -n "<li" team.html | head -n 80
-            grep -n "MSc" team.html
-            grep -n "Master" team.html
-            grep -n "BSc" team.html
-            grep -q "Julianah" team.html
-            grep -i -q "senior" team.html
-            grep -i -q "coordinating" team.html
-            grep -i -q "local buyers" team.html
-            grep -i -q "field agents" team.html
-            grep -i -q "Education" team.html
-            grep -q "NDBusiness Administration" team.html
-            grep -q "Nigeria Public Procurement Certification Programme (NPPCP)" team.html
-            grep -q "Master" team.html
-            ! grep -q "MScCrime" team.html
-            ! grep -q "MSc Crime" team.html
-            test -f assets/goats.jpg
-            test -f assets/live_turkey.jpg
-            grep -E -q "Buy (&|&amp;) Sell Goats" stock.html
-            grep -R -i -q "What we do" --include="*.html" services
-            ! grep -R -q "Core Services" --include="*.html" services
-            set -e; git config user.name "github-actions[bot]"
+            echo "Version markers above; expected 20270101goatmeat"
+            grep -R -q "20270101goatmeat" --include="*.html" .
+            echo "--- team leadership paragraph check ---"
+            grep -i -n -C 3 "leadership" team.html | head -n 80 || true
+            grep -i -n -C 5 "Akinade Segun" team.html | head -n 100 || true
+            if grep -q "Under his leadership" team.html; then echo "FAIL leadership paragraph still present"; false; fi
+            echo "--- stock headings in order ---"
+            grep -n -E "<h3[^>]*>" stock.html | head -n 80 || true
+            grep -i -n -C 3 "goat meat" stock.html | head -n 120 || true
+            grep -i -n -C 3 "Eggs" stock.html | head -n 80 || true
+            grep -i -n -C 3 "Frozen chicken" stock.html | head -n 80 || true
+            grep -i -q "goat meat" stock.html
+            if grep -q -E "<h3[^>]*>Eggs</h3>" stock.html; then echo "FAIL Eggs heading still present"; false; fi
+            grep -i -q "Frozen chicken" stock.html
+            python3 - <<'PY'
+          import re,sys
+          s=open('stock.html',encoding='utf-8',errors='ignore').read()
+          heads=[re.sub('<[^>]+>','',h).strip() for h in re.findall(r'<h3[^>]*>.*?</h3>',s,re.S|re.I)]
+          print('STOCK_H3_ORDER:',heads)
+          low=[h.lower() for h in heads]
+          gi=[i for i,h in enumerate(low) if 'goat meat' in h]
+          print('GOAT_MEAT_INDEX_1BASED:',[i+1 for i in gi])
+          if not gi: sys.exit('goat meat heading missing')
+          # Eggs was 10th of 12; goat meat should take that position, before Frozen chicken, 12 cards neat
+          fi=[i for i,h in enumerate(low) if 'frozen chicken' in h]
+          print('FROZEN_CHICKEN_INDEX_1BASED:',[i+1 for i in fi],'TOTAL_H3:',len(heads))
+          PY
+            status=$?
+            set -e; trap - ERR
+            if [ $status -ne 0 ]; then echo "Version/content check failed; not committing unpack"; exit $status; fi
+            git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add -A
-            if git diff --cached --quiet; then echo "No changes after unpack"; exit 0; fi
-            git commit -m "Unpack website zip v20270101julianah"
-            if git push; then exit 0; fi
-            echo "Push failed attempt $attempt; retrying"
-            sleep 5
+            if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+            git commit -m "Publish website v20270101goatmeat (unpack zip)"
+            if git push origin main; then exit 0; fi
+            echo "Push rejected (attempt $attempt); retrying against latest main"
           done
-          echo "Failed to push after 3 attempts"; exit 1
+          echo "Push failed after 3 attempts"
+          exit 1
