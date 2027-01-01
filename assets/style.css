@@ -1328,3 +1328,15 @@ header.top .brand img{background:#fff;object-fit:contain}
 label.consent>span{flex:1 1 auto}
 .fikma-cta .btn.ghost{color:#143528;border:2px solid #143528;background:transparent}
 @media(min-width:921px){header.top .wrap{padding-left:24px;padding-right:24px;box-sizing:border-box}}
+
+/* compact footer 2027-01-01: spacing only, no content/colour change */
+footer.site{padding:30px 0 0!important}
+footer.site .foot4{gap:24px!important}
+.foot4 h4{margin:0 0 10px!important}
+.foot4 a,.foot4 p{margin:0 0 4px!important;padding:2px 0!important}
+footer.site .copy{margin-top:18px!important;padding:12px 24px 14px!important}
+@media(max-width:760px){
+  footer.site{padding-top:26px!important}
+  footer.site .foot4{gap:18px 16px!important}
+  footer.site .copy{padding:12px 20px 72px!important}
+}
