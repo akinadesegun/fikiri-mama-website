@@ -39,7 +39,7 @@ jobs:
             grep -i -n -C 5 "Ayodele" team.html | head -n 100
             grep -i -n -C 8 "Julianah" team.html | head -n 120
             grep -i -n -C 3 "senior" team.html | head -n 100
-            grep -i -n -C 3 "coordinates" team.html | head -n 100
+            grep -i -n -C 3 "coordinating" team.html | head -n 100
             grep -i -n -C 3 "local buyers" team.html | head -n 100
             grep -i -n -C 3 "field agents" team.html | head -n 100
             grep -i -n "julianah" team.html | head -n 50
@@ -53,7 +53,7 @@ jobs:
             grep -n "BSc" team.html
             grep -q "Julianah" team.html
             grep -i -q "senior" team.html
-            grep -i -q "coordinates" team.html
+            grep -i -q "coordinating" team.html
             grep -i -q "local buyers" team.html
             grep -i -q "field agents" team.html
             grep -i -q "Education" team.html
