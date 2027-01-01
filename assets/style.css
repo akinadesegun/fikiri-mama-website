@@ -1209,3 +1209,6 @@ footer.site .copy{margin-top:22px!important;padding:14px 24px 18px!important}
  .lp-hero>img{flex:none;width:100%;height:440px;min-height:0;object-position:50% 12%}
  .lp-hero-in{min-height:0;padding:36px 24px 44px}
 }
+header.top .brand{margin-right:28px!important;flex:0 0 auto}
+header.top nav{margin-left:12px}
+@media(max-width:1200px){header.top nav a{font-size:.78rem!important;padding:6px 4px!important}header.top .brand img{height:48px!important}}
