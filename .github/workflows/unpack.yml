@@ -33,8 +33,8 @@ jobs:
             rm -f Fikiri-Mama-Website-Cloudflare.zip
             trap 'echo "CHECK FAILED: $BASH_COMMAND"' ERR; set +e
             grep -R -h -o "20270101[a-z0-9]*" --include="*.html" . | sort -u || true
-            echo "Version markers above; expected 20270101goatmeat"
-            grep -R -q "20270101goatmeat" --include="*.html" .
+            echo "Version markers above; expected 20270101livestockmeat"
+            grep -R -q "20270101livestockmeat" --include="*.html" .
             echo "--- team leadership paragraph check ---"
             grep -i -n -C 3 "leadership" team.html | head -n 80 || true
             grep -i -n -C 5 "Akinade Segun" team.html | head -n 100 || true
@@ -44,7 +44,7 @@ jobs:
             grep -i -n -C 3 "goat meat" stock.html | head -n 120 || true
             grep -i -n -C 3 "Eggs" stock.html | head -n 80 || true
             grep -i -n -C 3 "Frozen chicken" stock.html | head -n 80 || true
-            grep -i -q "goat meat" stock.html
+            grep -i -q "Livestock" stock.html; grep -i -q "Poultry" stock.html; grep -i -q "Goat Meat" stock.html; grep -i -q "Frozen Chicken" stock.html
             if grep -q -E "<h3[^>]*>Eggs</h3>" stock.html; then echo "FAIL Eggs heading still present"; false; fi
             grep -i -q "Frozen chicken" stock.html
             python3 - <<'PY'
@@ -67,7 +67,7 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add -A
             if git diff --cached --quiet; then echo "No changes"; exit 0; fi
-            git commit -m "Publish website v20270101goatmeat (unpack zip)"
+            git commit -m "Publish website v20270101livestockmeat (unpack zip)"
             if git push origin main; then exit 0; fi
             echo "Push rejected (attempt $attempt); retrying against latest main"
           done
