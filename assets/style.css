@@ -1289,3 +1289,7 @@ header.top nav{margin-left:12px}
 @media(max-width:700px){.lp-hero::after{background:linear-gradient(180deg,rgba(10,46,34,.15),rgba(10,46,34,.5)) !important}}
 
 @media(max-width:700px){.lp-hero::after{background:linear-gradient(180deg,rgba(10,46,34,.05),rgba(10,46,34,.35)) !important}}
+
+img[src*='hero_julianah']{object-position:center top !important}
+
+img[src*='hero_julianah']{opacity:.92 !important;filter:none !important}
