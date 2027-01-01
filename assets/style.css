@@ -1213,3 +1213,4 @@ header.top .brand{margin-right:28px!important;flex:0 0 auto}
 header.top nav{margin-left:12px}
 @media(max-width:1200px){header.top nav a{font-size:.78rem!important;padding:6px 4px!important}header.top .brand img{height:48px!important}}
 @media(min-width:921px){header.top .wrap{max-width:1460px!important}header.top nav a{font-size:.76rem!important;padding:6px 3px!important}header.top .nav-group+.nav-group{margin-left:4px!important;padding-left:4px!important}header.top .brand img{height:46px!important}}
+@media(min-width:921px){header.top .wrap{height:86px!important}header.top .brand img{height:62px!important;width:auto!important}}
