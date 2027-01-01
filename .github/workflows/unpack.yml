@@ -39,16 +39,16 @@ jobs:
             grep -i -n -C 5 "Ayodele" team.html | head -n 100
             grep -i -n -C 5 "Julianah" team.html | head -n 100
             grep -i -n -C 2 "Education" team.html | head -n 100
-            grep -i -n -C 2 "National Diploma" team.html | head -n 100
-            grep -i -n -C 2 "NPPCP" team.html | head -n 100
+            grep -i -n -C 2 "NDBusiness Administration" team.html | head -n 100
+            grep -i -n -C 2 "Nigeria Public Procurement Certification Programme (NPPCP)" team.html | head -n 100
             grep -n "<li" team.html | head -n 80
             grep -n "MSc" team.html
             grep -n "Master" team.html
             grep -n "BSc" team.html
             grep -q "Julianah" team.html
             grep -i -q "Education" team.html
-            grep -q "National Diploma" team.html
-            grep -q "NPPCP" team.html
+            grep -q "NDBusiness Administration" team.html
+            grep -q "Nigeria Public Procurement Certification Programme (NPPCP)" team.html
             grep -q "Master" team.html
             ! grep -q "MScCrime" team.html
             ! grep -q "MSc Crime" team.html
