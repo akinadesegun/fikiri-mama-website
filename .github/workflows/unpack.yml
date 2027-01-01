@@ -31,7 +31,7 @@ jobs:
             find . -mindepth 1 -maxdepth 1 ! -name .git ! -name .github ! -name Fikiri-Mama-Website-Cloudflare.zip -exec rm -rf {} +
             unzip -o Fikiri-Mama-Website-Cloudflare.zip
             rm -f Fikiri-Mama-Website-Cloudflare.zip
-            echo "Verifying version 20270101nocore"
+            trap 'echo "CHECK FAILED: $BASH_COMMAND"' ERR; ls assets; ls services; echo "Verifying version 20270101nocore"
             grep -R -h -o "20270101[a-z]*" --include="*.html" . | sort -u || true; echo "Version markers above; substantive nocore checks follow"
             test -f assets/goats.jpg
             test -f assets/live_turkey.jpg
