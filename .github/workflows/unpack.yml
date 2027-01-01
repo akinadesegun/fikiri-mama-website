@@ -31,43 +31,22 @@ jobs:
             find . -mindepth 1 -maxdepth 1 ! -name .git ! -name .github ! -name Fikiri-Mama-Website-Cloudflare.zip -exec rm -rf {} +
             unzip -o Fikiri-Mama-Website-Cloudflare.zip
             rm -f Fikiri-Mama-Website-Cloudflare.zip
-            trap 'echo "CHECK FAILED: $BASH_COMMAND"' ERR; set +e
-            grep -R -h -o "20270101[a-z0-9]*" --include="*.html" . | sort -u || true
-            echo "Version markers above; expected 20270101seo"
-            grep -R -q "20270101seo" --include="*.html" .
-            echo "--- Homepage and prices check ---"
-            grep -i -n -m 5 -E "<title>|canonical|og:|twitter:|application/ld\+json" index.html prices.html
-            grep -i -q "20270101seo" index.html
-            grep -i -q "20270101seo" prices.html
-            echo "--- Landing pages check ---"
-            ls -1 services/*.html
-            ls services/*.html | wc -l
-            grep -R -i -l -m 1 -E "<title>|canonical" services --include="*.html" | head -n 100
-            echo "--- WebP images check ---"
-            find assets -iname "*.webp" | sort | head -n 100
-            find assets -iname "*.webp" | wc -l
-            grep -R -i -h -o "[^\"' ]*\.webp" --include="*.html" . | sort -u | head -n 100
-            echo "--- SEO files check ---"
-            ls -la sitemap.xml robots.txt
-            grep -i -m 20 -E "fikirimama|services/|prices" sitemap.xml
-            python3 - <<'PY'
-          import re
-          for f in ['index.html','prices.html']:
-            s=open(f,encoding='utf-8',errors='ignore').read()
-            title=re.search(r'<title>(.*?)</title>',s,re.S|re.I)
-            heads=[re.sub('<[^>]+>','',h).strip() for h in re.findall(r'<h[123][^>]*>.*?</h[123]>',s,re.S|re.I)]
-            print(f,'TITLE:',title.group(1).strip() if title else None)
-            print(f,'HEADINGS:',heads[:20])
-            print(f,'WEBP REFS:',len(set(re.findall(r'[^\"\' ]+\.webp',s,re.I))))
-          PY
-            set -e
+            test -f index.html
+            test -f _headers
+            echo "--- Security headers ---"
+            cat _headers
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add -A
-            if git diff --cached --quiet; then echo "No changes"; exit 0; fi
-            git commit -m "Publish website v20270101seo"
-            if git push origin HEAD:main; then exit 0; fi
-            echo "Push raced; retrying"
+            if git diff --cached --quiet; then
+              echo "No changes to commit"
+              exit 0
+            fi
+            git commit -m "Publish security headers 1 Jan"
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "Push failed, retrying ($attempt)"
             sleep 5
           done
           exit 1
