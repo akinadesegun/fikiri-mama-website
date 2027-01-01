@@ -33,28 +33,32 @@ jobs:
             rm -f Fikiri-Mama-Website-Cloudflare.zip
             trap 'echo "CHECK FAILED: $BASH_COMMAND"' ERR; set +e
             grep -R -h -o "20270101[a-z0-9]*" --include="*.html" . | sort -u || true
-            echo "Version markers above; expected 20270101cows"
-            grep -R -q "20270101cows" --include="*.html" .
-            echo "--- livestock cows / private ranch picture check ---"
-            grep -i -n -C 3 -E "cow|ranch|private" livestock-poultry.html | head -n 160 || true
-            grep -i -n -C 3 -E "cow|ranch|private" stock.html | head -n 120 || true
-            grep -i -q "cow" livestock-poultry.html
+            echo "Version markers above; expected 20270101ramsng"
+            grep -R -q "20270101ramsng" --include="*.html" .
+            echo "--- Rams Nigerian ranch Livestock Buy Sell check ---"
+            grep -i -n -C 3 -E "ram|nigerian|ranch|livestock|buy|sell" livestock-poultry.html | head -n 200 || true
+            grep -i -n -C 3 -E "ram|nigerian|ranch|livestock|buy|sell" stock.html | head -n 160 || true
+            grep -i -q "ram" livestock-poultry.html
+            grep -i -q "Nigerian" livestock-poultry.html
+            grep -i -q "ranch" livestock-poultry.html
             grep -i -q "Livestock" livestock-poultry.html
+            grep -i -q "Buy" livestock-poultry.html
+            grep -i -q "Sell" livestock-poultry.html
             python3 - <<'PY'
           import re
           for f in ['livestock-poultry.html','stock.html']:
-              s=open(f,encoding='utf-8',errors='ignore').read()
-              heads=[re.sub('<[^>]+>','',h).strip() for h in re.findall(r'<h[23][^>]*>.*?</h[23]>',s,re.S|re.I)]
-              print(f,'HEADINGS:',heads)
-              imgs=re.findall(r'<img[^>]+>',s,re.I)
-              print(f,'COW_RANCH_IMGS:',[i for i in imgs if re.search(r'cow|ranch',i,re.I)])
+            s=open(f,encoding='utf-8',errors='ignore').read()
+            heads=[re.sub('<[^>]+>','',h).strip() for h in re.findall(r'<h[23][^>]*>.*?</h[23]>',s,re.S|re.I)]
+            print(f,'HEADINGS:',heads)
+            imgs=re.findall(r'<img[^>]+>',s,re.I)
+            print(f,'RAM_RANCH_IMGS:',[i for i in imgs if re.search(r'ram|ranch|nigerian',i,re.I)])
           PY
             set -e
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add -A
             if git diff --cached --quiet; then echo "No changes"; exit 0; fi
-            git commit -m "Publish website v20270101cows"
+            git commit -m "Publish website v20270101ramsng"
             if git push origin HEAD:main; then exit 0; fi
             echo "Push failed attempt $attempt; retrying"
             sleep 5
