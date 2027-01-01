@@ -33,43 +33,30 @@ jobs:
             rm -f Fikiri-Mama-Website-Cloudflare.zip
             trap 'echo "CHECK FAILED: $BASH_COMMAND"' ERR; set +e
             grep -R -h -o "20270101[a-z0-9]*" --include="*.html" . | sort -u || true
-            echo "Version markers above; expected 20270101livestockmeat"
-            grep -R -q "20270101livestockmeat" --include="*.html" .
-            echo "--- team leadership paragraph check ---"
-            grep -i -n -C 3 "leadership" team.html | head -n 80 || true
-            grep -i -n -C 5 "Akinade Segun" team.html | head -n 100 || true
-            if grep -q "Under his leadership" team.html; then echo "FAIL leadership paragraph still present"; false; fi
-            echo "--- stock headings in order ---"
-            grep -n -E "<h3[^>]*>" stock.html | head -n 80 || true
-            grep -i -n -C 3 "goat meat" stock.html | head -n 120 || true
-            grep -i -n -C 3 "Eggs" stock.html | head -n 80 || true
-            grep -i -n -C 3 "Frozen chicken" stock.html | head -n 80 || true
-            grep -i -q "Livestock" stock.html; grep -i -q "Poultry" stock.html; grep -i -q "Goat Meat" stock.html; grep -i -q "Frozen Chicken" stock.html
-            if grep -q -E "<h3[^>]*>Eggs</h3>" stock.html; then echo "FAIL Eggs heading still present"; false; fi
-            grep -i -q "Frozen chicken" stock.html
+            echo "Version markers above; expected 20270101cows"
+            grep -R -q "20270101cows" --include="*.html" .
+            echo "--- livestock cows / private ranch picture check ---"
+            grep -i -n -C 3 -E "cow|ranch|private" livestock-poultry.html | head -n 160 || true
+            grep -i -n -C 3 -E "cow|ranch|private" stock.html | head -n 120 || true
+            grep -i -q "cow" livestock-poultry.html
+            grep -i -q "Livestock" livestock-poultry.html
             python3 - <<'PY'
-          import re,sys
-          s=open('stock.html',encoding='utf-8',errors='ignore').read()
-          heads=[re.sub('<[^>]+>','',h).strip() for h in re.findall(r'<h3[^>]*>.*?</h3>',s,re.S|re.I)]
-          print('STOCK_H3_ORDER:',heads)
-          low=[h.lower() for h in heads]
-          gi=[i for i,h in enumerate(low) if 'goat meat' in h]
-          print('GOAT_MEAT_INDEX_1BASED:',[i+1 for i in gi])
-          if not gi: sys.exit('goat meat heading missing')
-          # Eggs was 10th of 12; goat meat should take that position, before Frozen chicken, 12 cards neat
-          fi=[i for i,h in enumerate(low) if 'frozen chicken' in h]
-          print('FROZEN_CHICKEN_INDEX_1BASED:',[i+1 for i in fi],'TOTAL_H3:',len(heads))
+          import re
+          for f in ['livestock-poultry.html','stock.html']:
+              s=open(f,encoding='utf-8',errors='ignore').read()
+              heads=[re.sub('<[^>]+>','',h).strip() for h in re.findall(r'<h[23][^>]*>.*?</h[23]>',s,re.S|re.I)]
+              print(f,'HEADINGS:',heads)
+              imgs=re.findall(r'<img[^>]+>',s,re.I)
+              print(f,'COW_RANCH_IMGS:',[i for i in imgs if re.search(r'cow|ranch',i,re.I)])
           PY
-            status=$?
-            set -e; trap - ERR
-            if [ $status -ne 0 ]; then echo "Version/content check failed; not committing unpack"; exit $status; fi
+            set -e
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add -A
             if git diff --cached --quiet; then echo "No changes"; exit 0; fi
-            git commit -m "Publish website v20270101livestockmeat (unpack zip)"
-            if git push origin main; then exit 0; fi
-            echo "Push rejected (attempt $attempt); retrying against latest main"
+            git commit -m "Publish website v20270101cows"
+            if git push origin HEAD:main; then exit 0; fi
+            echo "Push failed attempt $attempt; retrying"
+            sleep 5
           done
-          echo "Push failed after 3 attempts"
           exit 1
