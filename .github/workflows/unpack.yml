@@ -33,30 +33,39 @@ jobs:
             rm -f Fikiri-Mama-Website-Cloudflare.zip
             trap 'echo "CHECK FAILED: $BASH_COMMAND"' ERR; set +e
             grep -R -h -o "20270101[a-z0-9]*" --include="*.html" . | sort -u || true
-            echo "Version markers above; expected 20270101careers"
-            grep -R -q "20270101careers" --include="*.html" .
-            echo "--- Careers check ---"
-            grep -i -n -C 3 -E "careers|opening|register|interest" careers.html | head -n 200
-            grep -i -q "opening" careers.html
-            grep -i -q "register" careers.html
-            grep -i -q "interest" careers.html
-            echo "--- Blog categories check ---"
-            grep -i -n -C 3 -E "news|market insights" blog/index.html | head -n 200
-            grep -i -q "News" blog/index.html
-            grep -i -q "Market Insights" blog/index.html
+            echo "Version markers above; expected 20270101seo"
+            grep -R -q "20270101seo" --include="*.html" .
+            echo "--- Homepage and prices check ---"
+            grep -i -n -m 5 -E "<title>|canonical|og:|twitter:|application/ld\+json" index.html prices.html
+            grep -i -q "20270101seo" index.html
+            grep -i -q "20270101seo" prices.html
+            echo "--- Landing pages check ---"
+            ls -1 services/*.html
+            ls services/*.html | wc -l
+            grep -R -i -l -m 1 -E "<title>|canonical" services --include="*.html" | head -n 100
+            echo "--- WebP images check ---"
+            find assets -iname "*.webp" | sort | head -n 100
+            find assets -iname "*.webp" | wc -l
+            grep -R -i -h -o "[^\"' ]*\.webp" --include="*.html" . | sort -u | head -n 100
+            echo "--- SEO files check ---"
+            ls -la sitemap.xml robots.txt
+            grep -i -m 20 -E "fikirimama|services/|prices" sitemap.xml
             python3 - <<'PY'
           import re
-          for f in ['careers.html','blog/index.html','index.html']:
-              s=open(f,encoding='utf-8',errors='ignore').read()
-              heads=[re.sub('<[^>]+>','',h).strip() for h in re.findall(r'<h[123][^>]*>.*?</h[123]>',s,re.S|re.I)]
-              print(f,'HEADINGS:',heads)
+          for f in ['index.html','prices.html']:
+            s=open(f,encoding='utf-8',errors='ignore').read()
+            title=re.search(r'<title>(.*?)</title>',s,re.S|re.I)
+            heads=[re.sub('<[^>]+>','',h).strip() for h in re.findall(r'<h[123][^>]*>.*?</h[123]>',s,re.S|re.I)]
+            print(f,'TITLE:',title.group(1).strip() if title else None)
+            print(f,'HEADINGS:',heads[:20])
+            print(f,'WEBP REFS:',len(set(re.findall(r'[^\"\' ]+\.webp',s,re.I))))
           PY
             set -e
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add -A
             if git diff --cached --quiet; then echo "No changes"; exit 0; fi
-            git commit -m "Publish website v20270101careers"
+            git commit -m "Publish website v20270101seo"
             if git push origin HEAD:main; then exit 0; fi
             echo "Push raced; retrying"
             sleep 5
