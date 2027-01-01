@@ -1281,3 +1281,6 @@ header.top nav{margin-left:12px}
 .lp-hero::after{background:linear-gradient(90deg,rgba(10,46,34,.55),rgba(10,46,34,.1)) !important}
 
 @media(max-width:700px){.lp-hero h1{font-size:2.35rem !important}.lp-hero>img{object-position:62% center !important}.lp-hero::after{background:linear-gradient(180deg,rgba(10,46,34,.25),rgba(10,46,34,.72)) !important}}
+
+.lp-hero h1{font-size:3.2rem !important;max-width:650px}
+@media(max-width:700px){.lp-hero h1{font-size:2.15rem !important}}
