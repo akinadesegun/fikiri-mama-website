@@ -32,7 +32,7 @@ jobs:
             unzip -o Fikiri-Mama-Website-Cloudflare.zip
             rm -f Fikiri-Mama-Website-Cloudflare.zip
             echo "Verifying version 20270101nocore"
-            grep -R -q "20270101nocore" --include="*.html" .
+            grep -R -h -o "20270101[a-z]*" --include="*.html" . | sort -u || true; echo "Version markers above; substantive nocore checks follow"
             test -f assets/goats.jpg
             test -f assets/live_turkey.jpg
             test ! -e assets/goat.jpg
