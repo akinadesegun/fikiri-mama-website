@@ -33,11 +33,17 @@ jobs:
             rm -f Fikiri-Mama-Website-Cloudflare.zip
             trap 'echo "CHECK FAILED: $BASH_COMMAND"' ERR; set +e
             grep -R -h -o "20270101[a-z0-9]*" --include="*.html" . | sort -u || true
-            echo "Version markers above; expected 20270101nd"
-            grep -R -q "20270101nd" --include="*.html" .
+            echo "Version markers above; expected 20270101julianah"
+            grep -R -q "20270101julianah" --include="*.html" .
             grep -i -n -C 5 "Akinade Segun" team.html | head -n 100
             grep -i -n -C 5 "Ayodele" team.html | head -n 100
-            grep -i -n -C 5 "Julianah" team.html | head -n 100
+            grep -i -n -C 8 "Julianah" team.html | head -n 120
+            grep -i -n -C 3 "senior" team.html | head -n 100
+            grep -i -n -C 3 "coordinates" team.html | head -n 100
+            grep -i -n -C 3 "local buyers" team.html | head -n 100
+            grep -i -n -C 3 "field agents" team.html | head -n 100
+            grep -i -n "julianah" team.html | head -n 50
+            ls -l assets/*julianah* assets/*Julianah* 2>/dev/null || true
             grep -i -n -C 2 "Education" team.html | head -n 100
             grep -i -n -C 2 "NDBusiness Administration" team.html | head -n 100
             grep -i -n -C 2 "Nigeria Public Procurement Certification Programme (NPPCP)" team.html | head -n 100
@@ -46,6 +52,10 @@ jobs:
             grep -n "Master" team.html
             grep -n "BSc" team.html
             grep -q "Julianah" team.html
+            grep -i -q "senior" team.html
+            grep -i -q "coordinates" team.html
+            grep -i -q "local buyers" team.html
+            grep -i -q "field agents" team.html
             grep -i -q "Education" team.html
             grep -q "NDBusiness Administration" team.html
             grep -q "Nigeria Public Procurement Certification Programme (NPPCP)" team.html
@@ -60,10 +70,10 @@ jobs:
             set -e; git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add -A
-            git commit -m "Publish website from zip v20270101nd" || exit 0
-            if git push; then
-              exit 0
-            fi
-            echo "Push raced; retrying"
+            if git diff --cached --quiet; then echo "No changes after unpack"; exit 0; fi
+            git commit -m "Unpack website zip v20270101julianah"
+            if git push; then exit 0; fi
+            echo "Push failed attempt $attempt; retrying"
+            sleep 5
           done
-          exit 1
+          echo "Failed to push after 3 attempts"; exit 1
