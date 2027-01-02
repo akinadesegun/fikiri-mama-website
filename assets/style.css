@@ -1195,7 +1195,7 @@ footer.site .copy{margin-top:22px!important;padding:14px 24px 18px!important}
 
 .person .edu ul{margin:6px 0 10px;padding-left:18px}.person .edu li{margin:4px 0;line-height:1.45}
 
-/* hero v20270101hero: original Julianah photo, desktop split, phone panel */
+/* hero v20270102abouttruck: original Julianah photo, desktop split, phone panel */
 .lp-hero{display:flex;flex-direction:row-reverse;align-items:stretch;background:#0A2E22;min-height:640px}
 .lp-hero::after{display:none}
 .lp-hero>img{position:static;flex:0 0 44%;width:44%;height:auto;min-height:640px;object-fit:cover;object-position:50% 18%}
