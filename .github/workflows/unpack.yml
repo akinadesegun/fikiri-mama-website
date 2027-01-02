@@ -42,7 +42,7 @@ jobs:
               echo "No changes to commit"
               exit 0
             fi
-            git commit -m "Publish website v20270102abouttruck"
+            git commit -m "Publish website v20270102ga4"
             if git push origin HEAD:main; then
               exit 0
             fi
