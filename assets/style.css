@@ -1617,3 +1617,46 @@ header.top.open{display:block;margin-top:0}
  .dash-kpi{padding-bottom:6px}
 }
 .dash-avglabel{paint-order:stroke;stroke:#fff;stroke-width:4px}
+
+/* Cashew price basis slicer */
+.dash-slicers:has(.dash-slicer-basis:not([hidden])){grid-template-columns:2fr 1.45fr 1.15fr .9fr}
+.dash-slicer-basis .dash-pills{display:grid;grid-template-columns:1fr;gap:6px}
+@media(max-width:1100px){.dash-slicers:has(.dash-slicer-basis:not([hidden])){grid-template-columns:1fr 1fr}.dash-slicer-basis{grid-column:auto}}
+@media(max-width:640px){.dash-slicers:has(.dash-slicer-basis:not([hidden])){grid-template-columns:1.12fr .88fr}.dash-slicer-basis{grid-column:1/-1}.dash-slicer-basis .dash-pills{grid-template-columns:repeat(2,minmax(0,1fr))}.dash-slicer-basis .dash-pills button{white-space:normal;line-height:1.25}}
+
+/* Yearly average chart containment */
+.dash-chart{overflow:hidden}
+.dash-chart .dash-svg{max-width:100%}
+.dash-yearly-card .dash-svg{max-width:980px;margin:0 auto}
+.dash-barlabel{paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+.dash-legend-bar{width:16px;height:14px;border-radius:3px;background:#1E5C47}
+.dash-legend-whisker{width:22px;border-top:4px solid #C9973B;border-radius:2px}
+@media(max-width:640px){.dash-barlabel{font-size:21px}}
+
+/* View slicer label fit: full Yearly average label, all languages */
+.dash-slicers{grid-template-columns:2.15fr 1.25fr 1.25fr}
+.dash-slicers:has(.dash-slicer-basis:not([hidden])){grid-template-columns:1.9fr 1.35fr 1.05fr 1.2fr}
+#dashViews{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#dashViews button{font-size:.78rem;padding:8px 3px;line-height:1.18;white-space:normal;overflow-wrap:break-word;min-width:0}
+@media(max-width:1100px){
+ .dash-slicers,.dash-slicers:has(.dash-slicer-basis:not([hidden])){grid-template-columns:1fr 1fr}
+ #dashViews button{font-size:.82rem;padding:8px 5px}
+}
+@media(max-width:640px){
+ .dash-slicers,.dash-slicers:has(.dash-slicer-basis:not([hidden])){grid-template-columns:.82fr 1.18fr}
+ #dashViews{gap:5px}
+ #dashViews button{font-size:.7rem;padding:6px 2px;line-height:1.15;min-height:38px}
+}
+#dashYears button{font-size:.78rem;padding:8px 3px;line-height:1.18;white-space:normal;overflow-wrap:break-word;min-width:0}
+@media(max-width:640px){#dashYears{gap:5px}#dashYears button{font-size:.63rem;padding:6px 2px;line-height:1.15}}
+@media(max-width:640px){
+ .dash-slicers,.dash-slicers:has(.dash-slicer-basis:not([hidden])){grid-template-columns:.92fr 1.08fr}
+ #dashViews button{font-size:.68rem}
+ #dashYears button{font-size:.66rem}
+}
+@media(max-width:640px){
+ .dash-slicers,.dash-slicers:has(.dash-slicer-basis:not([hidden])){grid-template-columns:.88fr 1.12fr}
+ #dashViews button{font-size:.69rem}
+ #dashYears button{font-size:.64rem}
+}
+#dashViews button,#dashYears button{overflow-wrap:normal;word-break:normal}
